@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lamination Services - Navin's Digi-Hub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    font-family:Segoe UI, sans-serif;
+    background:#f4f6f9;
+}
+header{
+    background:linear-gradient(135deg,#203a43,#2c5364);
+    color:#fff;
+    padding:35px 20px;
+    text-align:center;
+}
+section{
+    max-width:900px;
+    margin:auto;
+    padding:40px 20px;
+}
+.box{
+    background:#fff;
+    border-radius:15px;
+    padding:30px;
+    box-shadow:0 15px 30px rgba(0,0,0,.12);
+}
+h2{
+    color:#203a43;
+    margin-bottom:20px;
+    text-align:center;
+}
+.list{
+    margin:20px 0;
+}
+.list p{
+    font-size:16px;
+    color:#444;
+    margin:8px 0;
+}
+.note{
+    background:#e8f4ff;
+    padding:15px;
+    border-radius:10px;
+    font-size:15px;
+    margin:20px 0;
+}
+button{
+    width:100%;
+    padding:14px;
+    background:#25D366;
+    color:#fff;
+    font-size:16px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+button:hover{
+    background:#1ebe5d;
+}
+.back{
+    display:block;
+    text-align:center;
+    margin-top:30px;
+    text-decoration:none;
+    font-weight:bold;
+    color:#203a43;
+}
+.price-table{
+    width:100%;
+    border-collapse:collapse;
+    margin:20px 0;
+    font-size:15px;
+}
+.price-table th,
+.price-table td{
+    border:1px solid #ddd;
+    padding:12px;
+    text-align:center;
+}
+.price-table th{
+    background:#203a43;
+    color:#fff;
+}
+.price-table tr:nth-child(even){
+    background:#f9f9f9;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Lamination Services</h1>
+    <p>Protect your important documents</p>
+</header>
+    <h2>Lamination Price List</h2>
+
+<table class="price-table">
+    <tr>
+        <th>Type</th>
+        <th>Size</th>
+        <th>Price (₹)</th>
+    </tr>
+    <tr>
+        <td>Document Lamination</td>
+        <td>A4</td>
+        <td>₹30</td>
+    </tr>
+    <tr>
+        <td>Document Lamination</td>
+        <td>Legal</td>
+        <td>₹40</td>
+    </tr>
+    <tr>
+        <td>Certificate Lamination</td>
+        <td>A4</td>
+        <td>₹50</td>
+    </tr>
+    <tr>
+        <td>ID Card Lamination</td>
+        <td>Card Size</td>
+        <td>₹30</td>
+    </tr>
+</table>
+
+
+<section>
+    <div class="box">
+        <h2>Available Lamination Types</h2>
+
+        <div class="list">
+            <p>📄 A4 Size – Glossy / Matte</p>
+            <p>📄 Legal Size – Glossy / Matte</p>
+            <p>🪪 ID Card Lamination</p>
+            <p>📜 Certificate Lamination</p>
+        </div>
+
+        <div class="note">
+            ✔ High quality lamination<br>
+            ✔ Long-lasting protection<br>
+            ✔ Best for certificates & documents
+        </div>
+
+        <button onclick="sendLaminationWhatsApp()">
+            📲 Enquire on WhatsApp
+        </button>
+
+        <a class="back" href="xerox.html">⬅ Back to Xerox Centre</a>
+    </div>
+</section>
+
+<script>
+function sendLaminationWhatsApp(){
+    let msg =
+`Lamination Enquiry
+Service: Lamination
+Please share size & quantity.
+Thank you.`;
+
+    window.open(
+        "https://wa.me/917330021166?text=" + encodeURIComponent(msg),
+        "_blank"
+    );
+}
+</script>
+
+</body>
+</html>

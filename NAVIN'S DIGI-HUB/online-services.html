@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Online Services - Navin's Digi-Hub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    font-family:Segoe UI, sans-serif;
+    background:#f4f6f9;
+}
+header{
+    background:linear-gradient(135deg,#203a43,#2c5364);
+    color:#fff;
+    padding:35px 20px;
+    text-align:center;
+}
+section{
+    max-width:1100px;
+    margin:auto;
+    padding:40px 20px;
+}
+h2{
+    text-align:center;
+    color:#203a43;
+    margin-bottom:30px;
+}
+.cards{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:30px;
+}
+
+
+.card{
+    background:#fff;
+    border-radius:15px;
+    padding:25px 20px;
+    text-align:center;
+    box-shadow:0 15px 30px rgba(0,0,0,.12);
+    transition:0.3s ease;
+
+    height:300px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:space-between;
+}
+.card{
+    position:relative;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 20px 45px rgba(32,58,67,.35);
+}
+
+
+
+.card:hover{
+    transform:translateY(-10px);
+}
+.card h3{
+    margin:10px 0;
+    color:#203a43;
+}
+.card{
+    min-height:260px;
+}
+
+.card p{s
+    min-height:45px;
+}
+
+.btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+
+    width:140px;              /* 🔥 same width everywhere */
+    height:42px;              /* 🔥 same height everywhere */
+
+    background:#25D366;       /* WhatsApp green */
+    color:#fff;
+
+    border-radius:25px;
+    font-size:14px;
+    font-weight:600;
+    letter-spacing:0.3px;
+
+    cursor:pointer;
+    user-select:none;
+
+    transition:all 0.3s ease;
+    box-shadow:0 6px 15px rgba(37,211,102,.35);
+}
+@keyframes pulse{
+    0%{
+        box-shadow:0 0 0 0 rgba(37,211,102,0.6);
+    }
+    70%{
+        box-shadow:0 0 0 12px rgba(37,211,102,0);
+    }
+    100%{
+        box-shadow:0 0 0 0 rgba(37,211,102,0);
+    }
+}
+
+@keyframes pulse{
+    0%{
+        box-shadow:0 0 0 0 rgba(37,211,102,0.6);
+    }
+    70%{
+        box-shadow:0 0 0 12px rgba(37,211,102,0);
+    }
+    100%{
+        box-shadow:0 0 0 0 rgba(37,211,102,0);
+    }
+}
+
+.btn{
+    animation:pulse 2.5s infinite;
+}
+.btn:hover{
+    animation:none;
+}
+
+
+.btn:hover{
+    background:#1ebe5d;
+    transform:translateY(-2px);
+    box-shadow:0 10px 22px rgba(37,211,102,.45);
+}
+
+.btn:active{
+    transform:scale(0.97);
+}
+
+.back{
+    display:block;
+    margin-top:40px;
+    text-align:center;
+    text-decoration:none;
+    color:#203a43;
+    font-weight:bold;
+}.service-logo{
+    width:180px;
+    max-width:80%;
+    margin-bottom:15px;
+}
+.service-icon{
+    width:60px;
+    height:60px;
+    object-fit:contain;
+    margin-bottom:10px;
+}
+@media (max-width: 900px){
+    .cards{
+        grid-template-columns:repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px){
+    .cards{
+        grid-template-columns:1fr;
+    }
+}
+.badge{
+    position:absolute;
+    top:15px;
+    right:15px;
+    background:#203a43;
+    color:#fff;
+    font-size:12px;
+    padding:4px 10px;
+    border-radius:20px;
+    font-weight:600;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="images/online-services.png"
+         alt="Navin's Online Services"
+         class="service-logo">
+
+    <h1>Online Services</h1>
+    <p>Select your service to continue</p>
+</header>
+
+
+<section>
+    <h2>Our Online Services</h2>
+
+    <div class="card">
+    <span class="badge">Govt</span>
+    <img src="images/aadhaar.png" class="service-icon" alt="Aadhaar">
+    <h3>Aadhaar Services</h3>
+    <p>Update, correction & Aadhaar print.</p>
+   <span class="btn" onclick="contactOnline('Aadhaar Services')">
+    WhatsApp
+</span>
+
+</div>
+
+
+        <div class="card">
+    <span class="badge">Govt</span>
+    <img src="images/pan.png" class="service-icon" alt="PAN">
+    <h3>PAN Card Services</h3>
+    <p>New PAN, correction & reprint.</p>
+   <span class="btn" onclick="contactOnline('PAN Card Services')">
+    WhatsApp
+</span>
+</div>
+
+<div class="card">
+    <span class="badge">Govt</span>
+    <img src="images/meeseva.jpg" class="service-icon" alt="Meeseva">
+    <h3>Meeseva Services</h3>
+    <p>Government certificates & applications.</p>
+    <span class="btn" onclick="contactOnline('Meeseva Services')">
+    WhatsApp
+</span>
+</div>
+
+
+<div class="card">
+    <span class="badge">Online</span>
+    <img src="images/online-form.png" class="service-icon" alt="Online">
+    <h3>Online Applications</h3>
+    <p>Jobs, exams & form filling.</p>
+    <span class="btn" onclick="contactOnline('Online Applications')">
+    WhatsApp
+</span>
+</div>
+
+<div class="card">
+    <span class="badge">Utility</span>
+    <img src="images/voter.png" class="service-icon" alt="Bills">
+    <h3>Voter Card</h3>
+    <p>Update, correction & Download voter card.</p>
+   <span class="btn" onclick="contactOnline('Voter Card')">
+    WhatsApp
+</span>
+</div>
+
+
+
+     <div class="card">
+    <span class="badge">Utility</span>
+    <img src="images/bill.jpg" class="service-icon" alt="Bills">
+    <h3>Bill Payments</h3>
+    <p>Electricity, mobile & other bills.</p>
+    <span class="btn" onclick="contactOnline('Bill Payments')">
+    WhatsApp
+</span>
+</div>
+
+<script>
+function contactOnline(service){
+    const message =
+`Hello Navin’s Online Services 👋
+Service Required: ${service}
+Please contact me.`;
+
+    const phoneNumber = "917330021166"; // Your WhatsApp number
+
+    window.open(
+        `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`,
+        "_blank"
+    );
+}
+</script>

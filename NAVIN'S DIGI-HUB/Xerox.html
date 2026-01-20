@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Xerox Centre - Navin's Digi-Hub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    font-family:Segoe UI, sans-serif;
+    background:#f4f6f9;
+}
+header{
+    background:linear-gradient(135deg,#203a43,#2c5364);
+    color:#fff;
+    padding:35px 20px;
+    text-align:center;
+}
+section{
+    max-width:1100px;
+    margin:auto;
+    padding:40px 20px;
+}
+h2{
+    text-align:center;
+    color:#203a43;
+    margin-bottom:30px;
+}
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+}
+.card{
+    background:#fff;
+    border-radius:15px;
+    padding:30px 20px;
+    text-align:center;
+    box-shadow:0 15px 30px rgba(0,0,0,.12);
+    transition:0.3s;
+    cursor:pointer;
+}
+.card:hover{
+    transform:translateY(-10px);
+}
+.card h3{
+    margin:10px 0;
+    color:#203a43;
+}
+.card p{
+    color:#555;
+    font-size:15px;
+}
+.btn{
+    display:inline-block;
+    margin-top:15px;
+    padding:10px 18px;
+    background:#203a43;
+    color:#fff;
+    text-decoration:none;
+    border-radius:6px;
+    font-weight:600;
+}
+.btn:hover{
+    background:#2c5364;
+}
+.steps{
+    background:#fff;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,.1);
+    margin-top:50px;
+}
+.steps h3{
+    text-align:center;
+    margin-bottom:15px;
+}
+.steps ul{
+    padding:0;
+    list-style:none;
+}
+.steps li{
+    padding:8px 0;
+    font-size:15px;
+}
+.back{
+    display:block;
+    margin-top:40px;
+    text-align:center;
+    text-decoration:none;
+    color:#203a43;
+    font-weight:bold;
+}
+.card-link{
+    text-decoration:none;
+    color:inherit;
+    display:block;
+}
+.xerox-logo{
+    width:120px;
+    max-width:70%;
+    margin-bottom:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="images/Xerox.jpeg" alt="Navin's Xerox"
+         class="xerox-logo">
+
+    <h1>Xerox Centre</h1>
+    <p>Select your service to continue</p>
+</header>
+
+
+<section>
+    <h2>Our Xerox Services</h2>
+
+    <div class="cards">
+
+        <!-- bw-xerox -->
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSd279l8s5eeiArLIE89jvsQM4unSNYmmnmbhG3E3NsCM7gKdg/viewform"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="card-link">
+
+    <div class="card">
+        <h3>Black & White Xerox</h3>
+        <p>Fast and affordable document printing</p>
+        <p><b>₹7</b> Single Side | <b>₹10</b> Double Side</p>
+        <span class="btn">Proceed</span>
+    </div>
+
+</a>
+        <!-- Color Xerox -->
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSd279l8s5eeiArLIE89jvsQM4unSNYmmnmbhG3E3NsCM7gKdg/viewform"
+           target="_blank" style="text-decoration:none;color:inherit">
+            <div class="card">
+                <h3>Color Xerox</h3>
+                <p>High-quality color printing.</p>
+                <p><b>₹20</b> per page</p>
+                <span class="btn">Proceed</span>
+            </div>
+        </a>
+    
+        <a href="lamination.html" style="text-decoration:none;color:inherit">
+     <div class="card">
+         <h3>Lamination</h3>
+         <p>Protect your documents with quality lamination.</p>
+         <span class="btn">Proceed</span>
+        </div>
+    </a>
+        
+        <div class="card">
+    <h3>Question Papers Preparation</h3>
+    <p>Professional formatting & printing.</p>
+    <span class="btn" onclick="contactQuestionPaper()">Contact Us</span>
+</div>
+
+
+        <!-- Answer Keys -->
+        <div class="card">
+    <h3>Answer Keys</h3>
+    <p>Clear and accurate printing.</p>
+    <span class="btn" onclick="contactAnswerKey()">Contact Us</span>
+</div>
+
+
+    </div>
+
+    <!-- Steps -->
+    <div class="steps">
+        <h3>How It Works</h3>
+        <ul>
+            <li>1️⃣ Select Xerox service</li>
+            <li>2️⃣ Upload your file</li>
+            <li>3️⃣ Submit Google Form</li>
+            <li>4️⃣ We process your order</li>
+            <li>5️⃣ Status update on WhatsApp</li>
+        </ul>
+    </div>
+
+    <a class="back" href="index.html">⬅ Back to Home</a>
+</section>
+        <script>
+function contactQuestionPaper(){
+    let msg =
+`Hello Navin's Digi-Hub,
+I need Question Papers preparation service.
+Please share details.`;
+
+    window.open(
+        "https://wa.me/917330021166?text=" + encodeURIComponent(msg),
+        "_blank"
+    );
+}
+
+function contactAnswerKey(){
+    let msg =
+`Hello Navin's Digi-Hub,
+I need Answer Keys printing service.
+Please share details.`;
+
+    window.open(
+        "https://wa.me/917330021166?text=" + encodeURIComponent(msg),
+        "_blank"
+    );
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Navin's Digi-Hub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    html{
+    scroll-behavior: smooth;
+}
+
+body{
+    margin:0;
+    font-family:Segoe UI, sans-serif;
+    background:#f4f6f9;
+}
+header{
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:#fff;
+    padding:50px 20px;
+    text-align:center;
+}
+header img{
+    width:120px;
+    margin-bottom:15px;
+}
+nav{
+    background:#fff;
+    padding:15px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+nav a{
+    margin:0 15px;
+    text-decoration:none;
+    color:#203a43;
+    font-weight:600;
+}
+section{
+    max-width:1100px;
+    margin:auto;
+    padding:60px 20px;
+}
+.services{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+.card{
+    background:#fff;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 15px 30px rgba(0,0,0,.1);
+    transition:.4s;
+}
+.card:hover{
+    transform:translateY(-15px);
+}
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:contain;
+    background:#f0f0f0;
+}
+.card h3{
+    text-align:center;
+    padding:15px;
+    color:#2c5364;
+}
+footer{
+    background:#0f2027;
+    color:#fff;
+    text-align:center;
+    padding:20px;
+}
+
+/* WhatsApp Button */
+.whatsapp{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#25D366;
+    color:#fff;
+    padding:15px 18px;
+    border-radius:50%;
+    font-size:22px;
+    text-decoration:none;
+    box-shadow:0 10px 20px rgba(0,0,0,.3);
+}
+.services-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  padding: 30px;
+}
+
+.service-card{
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 25px 20px;
+  text-align: center;
+  min-height: 260px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-card:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 18px 35px rgba(0,0,0,0.12);
+}
+
+
+/* TITLE */
+.service-card h3{
+  margin: 10px 0 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #0f2a36;
+}
+
+/* NEW BADGE */
+.badge-new{
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: #ff3b3b;
+  color: white;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 20px;
+}
+
+.service-logo{
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 15px;
+}
+.service-card{
+  min-height: 280px;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="images/Main.png">
+    <h1>NAVIN'S DIGI-HUB</h1>
+    <p>Your One-Stop Digital Solution</p>
+</header>
+
+<nav>
+    <a href="#about">Home</a>
+    <a href="contact.html">Contact</a>
+    <a href="gallery.html">Gallery</a>
+</nav>
+<section id="about">
+    <h2 style="text-align:center">About Us</h2>
+    <p style="max-width:800px;margin:auto;text-align:center;font-size:18px;line-height:1.7">
+        Navin’s Digi-Hub is a trusted digital service center in Kadapa,
+        offering fast, accurate, and affordable solutions.
+        From Xerox and online services to professional photo studio work,
+        we focus on quality and customer satisfaction.
+    </p>
+</section>
+<section id="whyus">
+    <h2 style="text-align:center">Why Choose Us</h2>
+
+    <div style="
+        max-width:1000px;
+        margin:auto;
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+        gap:25px;
+        padding-top:30px;
+    ">
+
+        <div class="card">
+            <h3>⚡ Fast Service</h3>
+            <p>Quick turnaround for Xerox, online forms, and photo services.</p>
+        </div>
+
+        <div class="card">
+            <h3>🎯 Accuracy</h3>
+            <p>Error-free document handling and professional output.</p>
+        </div>
+
+        <div class="card">
+            <h3>💰 Affordable Prices</h3>
+            <p>Best quality services at reasonable pricing.</p>
+        </div>
+
+        <div class="card">
+            <h3>🤝 Trusted Support</h3>
+            <p>Friendly service with complete customer satisfaction.</p>
+        </div>
+
+    </div>
+</section>
+<section>
+<h2 style="text-align:center">Our Services</h2>
+<br>
+<a href="xerox.html" style="text-decoration:none">
+<div class="card">
+    <img src="images/Xerox.jpeg">
+    <h3>NAVIN'S XEROX</h3>
+</div>
+</a>
+
+<div class="card">
+    <a href="online-services.html" class="service-link">
+        <div class="service-card">
+            <img src="images/online-services.png" alt="Online Services">
+            <h3>ONLINE SERVICES</h3>
+        </div>
+    </a>
+</div>
+<a href="photo-studio.html" class="service-link">
+  <div class="service-card">
+    <span class="badge-new">NEW</span>
+
+    <img src="images/Studio.jpeg"
+         class="service-logo"
+         alt="Photo Studio">
+
+    <h3>PHOTO STUDIO</h3>
+  </div>
+</a>
+
+</section>
+
+<footer>
+© 2026 Navin's Digi-Hub | All Rights Reserved
+<!-- Admin Access -->
+<div style="text-align:center; font-size:12px; opacity:0.4; margin:20px;">
+  <a href="admin-login.html" style="color:#555; text-decoration:none;">
+    Admin
+  </a>
+</div>
+
+</footer>
+
+<a class="whatsapp" href="https://wa.me/917330021166" target="_blank">💬</a>
+
+</body>
+</html>

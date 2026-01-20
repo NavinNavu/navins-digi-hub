@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Navin's Photo Studio</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+}
+
+.hero {
+  background: linear-gradient(135deg, #0f3d3e, #1c6b6d);
+  color: white;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 32px;
+}
+
+.hero p {
+  margin-top: 10px;
+  font-size: 16px;
+  opacity: 0.9;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  padding: 30px;
+}
+
+.service-card {
+  background: white;
+  border-radius: 15px;
+  padding: 25px 20px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  transition: 0.3s;
+  height: 240px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+}
+
+.icon {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.service-card h3 {
+  margin: 10px 0;
+  color: #0f3d3e;
+}
+
+.service-card p {
+  font-size: 14px;
+  color: #555;
+}
+
+.service-card button {
+  padding: 10px;
+  border: none;
+  background: #0f3d3e;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.service-card button:hover {
+  background: #145f61;
+}
+.book-now-btn{
+  display: inline-block;
+  background: linear-gradient(135deg, #0f3d3e, #1b6f72);
+  color: #ffffff;
+  padding: 12px 30px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 30px;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  transition: 0.3s ease;
+}
+
+.book-now-btn:hover{
+  background: linear-gradient(135deg, #145a5b, #238b8f);
+  transform: translateY(-2px);
+}
+/* Floating Book Now Button */
+.floating-book-btn{
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: linear-gradient(135deg, #0f3d3e, #1b6f72);
+  color: #fff;
+  padding: 14px 22px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 9999;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.floating-book-btn:hover{
+  transform: translateY(-3px);
+  box-shadow: 0 16px 35px rgba(0,0,0,0.4);
+}
+
+/* Emoji animation */
+.floating-emoji{
+  display: inline-block;
+  animation: floatEmoji 1.8s infinite;
+}
+
+@keyframes floatEmoji{
+  0%   { transform: translateY(0); }
+  25%  { transform: translateY(-3px); }
+  50%  { transform: translateY(0); }
+  75%  { transform: translateY(-2px); }
+  100% { transform: translateY(0); }
+}
+
+/* Mobile size adjustment */
+@media (max-width: 600px){
+  .floating-book-btn{
+    padding: 12px 18px;
+    font-size: 14px;
+  }
+}
+
+
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+  <h1>Navin’s Photo Studio</h1>
+  <p>Photo & Videography • Editing • Creative Design</p>
+</section>
+
+<section class="services-grid">
+
+  <div class="service-card">
+    <div class="icon">📷</div>
+    <h3>Passport Photos</h3>
+    <p>Instant passport & ID photos.</p>
+    <a href="javascript:void(0)"
+   class="book-now-btn"
+   onclick="bookNow('Passport Size Photo')">
+   📅 Book Now
+</a>
+
+
+  </div>
+
+  <div class="service-card">
+    <div class="icon">🪪</div>
+    <h3>Aadhaar / PAN Photos</h3>
+    <p>Government compliant photos.</p>
+    <a href="javascript:void(0)"
+   class="book-now-btn"
+   onclick="bookNow('Aadhaar / PAN Photo')">
+   📅 Book Now
+</a>
+
+  </div>
+
+  <div class="service-card">
+    <div class="icon">🖨️</div>
+    <h3>Photo Printing</h3>
+    <p>Any Type Of Frames</p>
+        <p1>(Glossy, Glitter & Matte)</p1>
+    <a href="javascript:void(0)"
+   class="book-now-btn"
+   onclick="bookNow('Photo Printing')">
+   📅Book Now
+</a>
+
+
+  </div>
+
+  <div class="service-card">
+    <div class="icon">✨</div>
+    <h3>Photo Editing</h3>
+    <p>Professional</p>
+    <p1>Outdoor & Indoor Shoots</p1>
+    <a href="javascript:void(0)"
+   class="book-now-btn"
+   onclick="bookNow('Photo Editing')">
+   📅Book Now
+</a>
+
+
+  </div>
+
+  <div class="service-card">
+    <div class="icon">🎬</div>
+    <h3>Video Editing</h3>
+    <p>Reels, YouTube & Events.</p>
+   <a href="javascript:void(0)"
+   class="book-now-btn"
+   onclick="bookNow('Video Editing')">
+   📅Book Now
+</a>
+
+  </div>
+
+  <div class="service-card">
+    <div class="icon">🤖</div>
+    <h3>Logo Creation (AI)</h3>
+    <p>Fast AI logo designs.</p>
+     <a href="javascript:void(0)"
+   class="book-now-btn"
+   onclick="bookNow('Logo Creation (AI)')">
+   📅Book Now
+</a>
+
+  </div>
+
+  <div class="service-card">
+    <div class="icon">🎨</div>
+    <h3>Logo Creation (Manual)</h3>
+    <p>Custom professional logos.</p>
+    <a href="javascript:void(0)"
+   class="book-now-btn"
+   onclick="bookNow('Logo Creation (Manual)')">
+   📅Book Now
+</a>
+  </div>
+
+</section>
+<div style="text-align:center; margin:30px;">
+  <a href="index.html" style="
+     text-decoration:none;
+     background:#203a43;
+     color:white;
+     padding:12px 25px;
+     border-radius:25px;
+     font-weight:600;
+     display:inline-block;">
+     ⬅ Back to Home
+  </a>
+</div>
+
+<script>
+function bookNow(serviceName) {
+  const message =
+    "Hello Navin's Photo Studio, I want to book " +
+    serviceName +
+    " service.";
+    
+  const whatsappURL =
+    "https://wa.me/917330021166?text=" +
+    encodeURIComponent(message);
+
+  window.open(whatsappURL, "_blank");
+}
+</script>
+<a href="https://wa.me/917330021166?text=Hello%20Navin's%20Photo%20Studio,%20I%20want%20to%20book%20a%20service."
+   target="_blank"
+   class="floating-book-btn">
+   <span class="floating-emoji">📅</span> Book Now
+</a>
+
+</body>
+</html>

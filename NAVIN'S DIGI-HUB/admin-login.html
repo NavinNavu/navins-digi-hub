@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Login</title>
+</head>
+
+<body>
+
+<div class="box">
+  <h2>Admin Login</h2>
+  <input id="email" type="email" placeholder="Admin Email">
+  <input id="password" type="password" placeholder="Password">
+  <button onclick="login()">Login</button>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBaaSEw4pLrDRXR4gqzUE15eP8mLMbxHvs",
+    authDomain: "navins-digi-hub.firebaseapp.com",
+    projectId: "navins-digi-hub",
+    storageBucket: "navins-digi-hub.appspot.com",
+    messagingSenderId: "907513679335",
+    appId: "1:907513679335:web:0bf5d393d7d58e1ccbc142"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  window.login = function () {
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    signInWithEmailAndPassword(auth, email, password)
+      .then(() => {
+        window.location.href = "admin-dashboard.html";
+      })
+      .catch((error) => {
+        alert(error.message);
+      });
+  };
+</script>
+
+
+</body>
+</html>

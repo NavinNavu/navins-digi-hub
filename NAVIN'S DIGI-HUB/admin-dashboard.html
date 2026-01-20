@@ -1,0 +1,180 @@
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js";
+
+  const firebaseConfig = { /* SAME CONFIG */ };
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  onAuthStateChanged(auth, (user) => {
+    if (!user) {
+      window.location.href = "admin-login.html";
+    }
+  });
+</script>
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard - Navin's Digi Hub</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#f4f6f8;
+}
+header{
+  background:#0f3d3e;
+  color:#fff;
+  padding:15px;
+}
+.container{
+  display:flex;
+}
+.sidebar{
+  width:220px;
+  background:#1b6f72;
+  min-height:100vh;
+  color:white;
+}
+.sidebar a{
+  display:block;
+  padding:15px;
+  color:white;
+  text-decoration:none;
+}
+.sidebar a:hover{
+  background:#145f61;
+}
+.content{
+  flex:1;
+  padding:20px;
+}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px;
+}
+.card{
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:20px;
+}
+th,td{
+  padding:10px;
+  border-bottom:1px solid #ddd;
+}
+.status{
+  padding:6px 10px;
+  border-radius:20px;
+  color:white;
+  font-size:12px;
+}
+.processing{background:orange;}
+.completed{background:green;}
+.rejected{background:red;}
+button{
+  padding:6px 10px;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+  <h2>Navin's Digi Hub – Admin Dashboard</h2>
+</header>
+
+<div class="container">
+
+<div class="sidebar">
+  <a onclick="show('dashboard')">Dashboard</a>
+  <a onclick="show('xerox')">Xerox Orders</a>
+  <a onclick="show('studio')">Photo Studio</a>
+  <a onclick="show('online')">Online Services</a>
+  <a href="admin-login.html">Logout</a>
+</div>
+
+<div class="content">
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+  <div class="cards">
+    <div class="card"><h3>Total Orders</h3><p>128</p></div>
+    <div class="card"><h3>Processing</h3><p>22</p></div>
+    <div class="card"><h3>Completed</h3><p>96</p></div>
+    <div class="card"><h3>Rejected</h3><p>10</p></div>
+  </div>
+</div>
+
+<!-- XEROX -->
+<div id="xerox" style="display:none">
+<h3>Xerox Orders</h3>
+<table>
+<tr><th>Order ID</th><th>Name</th><th>Status</th><th>Action</th></tr>
+<tr>
+<td>NDH-101</td>
+<td>Ramesh</td>
+<td><span class="status processing">Processing</span></td>
+<td>
+<button onclick="wa('Xerox Order NDH-101')">WhatsApp</button>
+</td>
+</tr>
+</table>
+</div>
+
+<!-- PHOTO STUDIO -->
+<div id="studio" style="display:none">
+<h3>Photo Studio Bookings</h3>
+<table>
+<tr><th>Booking ID</th><th>Service</th><th>Status</th><th>Action</th></tr>
+<tr>
+<td>PS-12</td>
+<td>Video Editing</td>
+<td><span class="status completed">Completed</span></td>
+<td>
+<button onclick="wa('Photo Studio Booking PS-12')">WhatsApp</button>
+</td>
+</tr>
+</table>
+</div>
+
+<!-- ONLINE -->
+<div id="online" style="display:none">
+<h3>Online Services</h3>
+<table>
+<tr><th>Service</th><th>User</th><th>Status</th></tr>
+<tr>
+<td>Aadhaar Update</td>
+<td>Sita</td>
+<td><span class="status rejected">Rejected</span></td>
+</tr>
+</table>
+</div>
+
+</div>
+</div>
+
+<script>
+function show(id){
+  document.querySelectorAll('.content > div')
+    .forEach(d=>d.style.display="none");
+  document.getElementById(id).style.display="block";
+}
+function wa(text){
+  window.open("https://wa.me/917330021166?text="+encodeURIComponent(text));
+}
+</script>
+
+</body>
+</html>

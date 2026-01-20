@@ -1,0 +1,138 @@
+<style>
+.step-box{
+    max-width:520px;
+    margin:40px auto;
+    background:#fff;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 15px 30px rgba(0,0,0,.15);
+}
+
+.step{
+    margin-bottom:25px;
+}
+
+.step h3{
+    margin:0 0 10px;
+    color:#203a43;
+    font-size:18px;
+}
+
+.step p{
+    margin:5px 0;
+    font-size:15px;
+    color:#444;
+}
+
+.center{
+    text-align:center;
+}
+
+input, select, button{
+    width:100%;
+    padding:12px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    margin-top:8px;
+    font-size:15px;
+}
+
+.total-price{
+    font-size:20px;
+    font-weight:bold;
+    text-align:center;
+    background:#e8f4ff;
+    border:2px dashed #203a43;
+    color:#203a43;
+}
+
+.submit-btn{
+    background:#25D366;
+    color:#fff;
+    font-weight:bold;
+    border:none;
+    cursor:pointer;
+}
+
+.submit-btn:hover{
+    background:#1ebe5d;
+}
+
+{}
+@keyframes priceGlow {
+    0% { box-shadow: 0 0 0 rgba(32,58,67,0); }
+    50% { box-shadow: 0 0 15px rgba(32,58,67,0.6); }
+    100% { box-shadow: 0 0 0 rgba(32,58,67,0); }
+}
+
+.animate-price {
+    animation: priceGlow 0.8s ease-in-out;
+}
+.submit-btn{
+    margin-top:20px;
+    background:#25D366;
+    color:#fff;
+    border:none;
+    padding:14px;
+    font-size:16px;
+    font-weight:bold;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+.submit-btn:hover{
+    background:#1ebe5d;
+    transform:scale(1.03);
+}
+</style>
+<form class="step-box" 
+      oninput="calculatePrice()" 
+      onsubmit="sendWhatsAppBW(); return false;">
+
+<a href="https://docs.google.com/forms/d/e/1FAIpQLSd279l8s5eeiArLIE89jvsQM4unSNYmmnmbhG3E3NsCM7gKdg/viewform"
+   target="_blank"
+   style="text-decoration:none;color:inherit">
+    <div class="item">
+        <div class="icon">🎨</div>
+        <div>Color Xerox</div>
+    </div>
+
+</a>
+
+</form>
+<script>
+function generateOrderId(){
+    return "NDH-" + Math.floor(100000 + Math.random() * 900000);
+}
+
+function calculateColorPrice(){
+    let pages = document.getElementById("c_pages").value;
+    if(pages){
+        document.getElementById("c_total").value = "₹ " + (pages * 15);
+    }
+}
+
+function sendWhatsAppColor(){
+    let orderId = generateOrderId();
+    let pages = document.getElementById("c_pages").value;
+    let total = document.getElementById("c_total").value;
+
+    if(!pages || !total || total === "₹ 0"){
+        alert("Please enter number of pages");
+        return;
+    }
+
+    let message =
+`🎨 *Color Xerox Order*
+🆔 Order ID: ${orderId}
+📄 Pages: ${pages}
+💰 Price: ₹15 / page
+💰 Total: ${total}
+
+Status: 🔄 Processing`;
+
+    let url = "https://wa.me/917330021166?text=" + encodeURIComponent(message);
+    window.open(url, "_blank");
+}
+</script>
+
